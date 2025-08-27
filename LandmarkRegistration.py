@@ -431,8 +431,9 @@ class LandmarkRegistrationWidget(ScriptedLoadableModuleWidget):
       if volumeNode and not (volumesToShow and viewName not in volumesToShow):
         volumeNodes.append(volumeNode)
         activeViewNames.append(viewName)
-    import CompareVolumes
-    compareLogic = CompareVolumes.CompareVolumesLogic()
+
+    compareLogic = RegistrationLib.CustomViewsLogic()
+
     oneViewModes = ('Axial', 'Sagittal', 'Coronal',)
     if layoutMode in oneViewModes:
       self.sliceNodesByViewName = compareLogic.viewerPerVolume(volumeNodes,viewNames=activeViewNames,orientation=layoutMode)
